@@ -10,6 +10,7 @@
         <relativePath>../pom.xml</relativePath>
     </parent>
     <artifactId>banking-foundation-spring-boot-starter</artifactId>
+    <packaging>pom</packaging>
     <name>banking-foundation-spring-boot-starter</name>
     <description>Starter — dependência única que agrega todos os módulos do banking-foundation</description>
     <dependencies>

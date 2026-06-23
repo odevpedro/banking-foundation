@@ -63,6 +63,31 @@ foundation:
     jwt-secret: ${JWT_SECRET}
 ```
 
+### Repositório de dependências (consumidores)
+
+Para usar os artefatos publicados no GitHub Packages, adicione o repositório no `pom.xml` do consumidor:
+
+```xml
+<repositories>
+    <repository>
+        <id>github</id>
+        <url>https://maven.pkg.github.com/odevpedro/banking-foundation</url>
+    </repository>
+</repositories>
+```
+
+E configure o `~/.m2/settings.xml` com um token de acesso (clássico com escopo `read:packages`):
+
+```xml
+<servers>
+    <server>
+        <id>github</id>
+        <username>odevpedro</username>
+        <password>${env.GH_PACKAGES_TOKEN}</password>
+    </server>
+</servers>
+```
+
 ### Configuração completa
 
 ```yaml
@@ -147,9 +172,9 @@ banking-foundation/
 
 ```
 [x] v1.0.0-SNAPSHOT — Estrutura completa do framework
-[ ] Idempotency Filter (planejado)
-[ ] Outbox Pattern (planejado)
-[ ] Publicar no GitHub Packages (planejado)
+[x] Idempotency Filter
+[x] Outbox Pattern
+[x] Publicar no GitHub Packages (GitHub Actions)
 ```
 
 ---

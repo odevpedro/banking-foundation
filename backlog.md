@@ -38,7 +38,6 @@ Framework corporativo agnóstico para aplicações Spring Boot. Fornece audit, s
 - `[ ]` **Spring Cloud OpenFeign integration** — Configuração padrão para Feign clients com correlation ID propagation
 - `[ ]` **DTOs de paginação** — `PageResponse<T>` com metadados padronizados
 - `[ ]` **Testcontainers base** — `@FoundationIntegrationTest` com PostgreSQL + MinIO pré-configurados
-- `[ ]` **Publicar no GitHub Packages** — CI com GitHub Actions para publicar artefatos no GitHub Packages
 - `[ ]` **@Version + createdBy/updatedBy** — Estender auditoria com usuário e optimistic locking
 - `[ ]` **Distributed tracing** — Integração com OpenTelemetry para tracing distribuído entre serviços
 
@@ -59,6 +58,7 @@ Framework corporativo agnóstico para aplicações Spring Boot. Fornece audit, s
 | `[x]` Starter POM agregador | 2026-06-23 | `banking-foundation-spring-boot-starter` |
 | `[x]` Idempotency Filter | 2026-06-23 | `banking-foundation-web` |
 | `[x]` Outbox Pattern | 2026-06-23 | `banking-foundation-web` |
+| `[x]` Publicar no GitHub Packages | 2026-06-23 | `.github/workflows/publish.yml` |
 
 ---
 
