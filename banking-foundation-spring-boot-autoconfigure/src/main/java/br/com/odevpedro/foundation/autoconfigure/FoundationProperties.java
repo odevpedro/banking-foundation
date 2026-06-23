@@ -11,6 +11,8 @@ public class FoundationProperties {
     private Security security = new Security();
     private Audit audit = new Audit();
     private Observability observability = new Observability();
+    private Idempotency idempotency = new Idempotency();
+    private Outbox outbox = new Outbox();
 
     public Web getWeb() { return web; }
     public void setWeb(Web web) { this.web = web; }
@@ -20,6 +22,10 @@ public class FoundationProperties {
     public void setAudit(Audit audit) { this.audit = audit; }
     public Observability getObservability() { return observability; }
     public void setObservability(Observability observability) { this.observability = observability; }
+    public Idempotency getIdempotency() { return idempotency; }
+    public void setIdempotency(Idempotency idempotency) { this.idempotency = idempotency; }
+    public Outbox getOutbox() { return outbox; }
+    public void setOutbox(Outbox outbox) { this.outbox = outbox; }
 
     public static class Web {
         private boolean correlationEnabled = true;
@@ -77,5 +83,28 @@ public class FoundationProperties {
         public void setMetricsEnabled(boolean metricsEnabled) { this.metricsEnabled = metricsEnabled; }
         public String getApplicationName() { return applicationName; }
         public void setApplicationName(String applicationName) { this.applicationName = applicationName; }
+    }
+
+    public static class Idempotency {
+        private boolean enabled = false;
+        private String headerName = "X-Idempotency-Key";
+        private long ttlHours = 24;
+
+        public boolean isEnabled() { return enabled; }
+        public void setEnabled(boolean enabled) { this.enabled = enabled; }
+        public String getHeaderName() { return headerName; }
+        public void setHeaderName(String headerName) { this.headerName = headerName; }
+        public long getTtlHours() { return ttlHours; }
+        public void setTtlHours(long ttlHours) { this.ttlHours = ttlHours; }
+    }
+
+    public static class Outbox {
+        private boolean enabled = false;
+        private long pollIntervalMs = 5000;
+
+        public boolean isEnabled() { return enabled; }
+        public void setEnabled(boolean enabled) { this.enabled = enabled; }
+        public long getPollIntervalMs() { return pollIntervalMs; }
+        public void setPollIntervalMs(long pollIntervalMs) { this.pollIntervalMs = pollIntervalMs; }
     }
 }

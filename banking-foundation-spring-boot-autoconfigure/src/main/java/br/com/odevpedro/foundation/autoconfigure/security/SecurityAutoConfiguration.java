@@ -9,6 +9,8 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
 
 @AutoConfiguration
@@ -24,6 +26,7 @@ public class SecurityAutoConfiguration {
 
     @Bean
     @ConditionalOnMissingBean
+    @ConditionalOnProperty(prefix = "foundation.security", name = "jwt-secret")
     public JwtTokenProvider jwtTokenProvider() {
         var sec = properties.getSecurity();
         return new JwtTokenProvider(sec.getJwtSecret(), sec.getJwtValidityInMillis());
@@ -31,16 +34,24 @@ public class SecurityAutoConfiguration {
 
     @Bean
     @ConditionalOnMissingBean
+    @ConditionalOnProperty(prefix = "foundation.security", name = "jwt-secret")
     public JwtAuthenticationFilter jwtAuthenticationFilter(JwtTokenProvider provider) {
         return new JwtAuthenticationFilter(provider, properties.getSecurity().getHeaderName());
     }
 
     @Bean
     @ConditionalOnMissingBean
-    public SecurityFilterChain foundationSecurityFilterChain(
-            org.springframework.security.config.annotation.web.builders.HttpSecurity http,
-            JwtAuthenticationFilter jwtFilter) throws Exception {
-        return FoundationSecurityConfig.securityFilterChain(
-                http, jwtFilter, properties.getSecurity().getPublicPaths());
+    public SecurityFilterChain foundationSecurityFilterChain(HttpSecurity http) throws Exception {
+        String[] publicPaths = properties.getSecurity().getPublicPaths();
+        http
+            .csrf(csrf -> csrf.disable())
+            .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+            .authorizeHttpRequests(auth -> {
+                if (publicPaths != null) {
+                    auth.requestMatchers(publicPaths).permitAll();
+                }
+                auth.anyRequest().permitAll();
+            });
+        return http.build();
     }
 }
