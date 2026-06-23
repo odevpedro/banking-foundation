@@ -35,7 +35,7 @@ Envelope padronizado de resposta REST.
 
 ## 3. IdempotencyKey
 
-_Planejado para versão futura._ Entidade JPA para garantir idempotência de requisições.
+Entidade JPA para garantir idempotência de requisições POST/PATCH.
 
 | Campo | Tipo | Constraints | Descrição |
 |-------|------|-------------|-----------|
@@ -49,7 +49,27 @@ _Planejado para versão futura._ Entidade JPA para garantir idempotência de req
 
 ---
 
-## 4. Auditoria via @Auditable
+## 4. OutboxEvent
+
+Entidade JPA para transações assíncronas (outbox pattern).
+
+| Campo | Tipo | Constraints | Descrição |
+|-------|------|-------------|-----------|
+| `id` | `UUID` | `PK`, gerado automaticamente | Identificador único do evento |
+| `aggregateType` | `String` | `NOT NULL`, `length=100` | Tipo do agregado (ex: "proposta") |
+| `aggregateId` | `String` | `NOT NULL`, `length=64` | ID do agregado |
+| `eventType` | `String` | `NOT NULL`, `length=100` | Tipo do evento (ex: "PropostaCriada") |
+| `payload` | `TEXT` | `NOT NULL` | Payload JSON do evento |
+| `createdAt` | `LocalDateTime` | `NOT NULL` | Timestamp de criação |
+| `processedAt` | `LocalDateTime` | nullable | Timestamp de processamento |
+
+**Relacionamentos:** Nenhum.
+
+**Comportamento:** O `OutboxProcessor` (scheduled task) consulta eventos não processados (`processedAt IS NULL`) e os processa em intervalos configuráveis.
+
+---
+
+## 5. Auditoria via @Auditable
 
 A anotação `@Auditable` é aplicada a classes `@Entity` para marcá-las como auditáveis. O `AuditListener` reage aos eventos JPA e persiste os dados de auditoria.
 

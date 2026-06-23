@@ -33,8 +33,8 @@ Framework corporativo agnóstico para aplicações Spring Boot. Fornece audit, s
 
 ## Pendentes
 
-- `[ ]` **Idempotency Filter** — Entidade JPA + filtro com TTL configurável, removendo a implementação manual do `digital-onboarding/shared/idempotency/`
-- `[ ]` **Outbox Pattern** — Entidade `OutboxEvent`, `OutboxPublisher` e `OutboxProcessor` com scheduler, removendo `digital-onboarding/shared/outbox/`
+- `[x]` **Idempotency Filter** — Entidade JPA + filtro com TTL configurável | 2026-06-23 | `banking-foundation-web`
+- `[x]` **Outbox Pattern** — Entidade `OutboxEvent`, `OutboxPublisher` e `OutboxProcessor` com scheduler | 2026-06-23 | `banking-foundation-web`
 - `[ ]` **Spring Cloud OpenFeign integration** — Configuração padrão para Feign clients com correlation ID propagation
 - `[ ]` **DTOs de paginação** — `PageResponse<T>` com metadados padronizados
 - `[ ]` **Testcontainers base** — `@FoundationIntegrationTest` com PostgreSQL + MinIO pré-configurados
@@ -57,6 +57,8 @@ Framework corporativo agnóstico para aplicações Spring Boot. Fornece audit, s
 | `[x]` Test Support — @FoundationTest | 2026-06-23 | `banking-foundation-test-support` |
 | `[x]` Auto-configuration condicional | 2026-06-23 | `banking-foundation-spring-boot-autoconfigure` |
 | `[x]` Starter POM agregador | 2026-06-23 | `banking-foundation-spring-boot-starter` |
+| `[x]` Idempotency Filter | 2026-06-23 | `banking-foundation-web` |
+| `[x]` Outbox Pattern | 2026-06-23 | `banking-foundation-web` |
 
 ---
 
@@ -68,7 +70,7 @@ Nenhum bug identificado até o momento.
 
 ## Notas & Decisões Pendentes
 
-- Decidir se `idempotency` e `outbox` ficam no módulo `web` ou em módulo próprio `banking-foundation-messaging`
+- `[DECIDIDO]` Idempotency e outbox ficam no módulo `web` por enquanto. Se houver necessidade de suporte reativo, extrair para módulo próprio
 - Avaliar necessidade de suporte a WebFlux (reativo) além do Servlet
 
 ---
