@@ -59,6 +59,8 @@ Framework corporativo agnóstico para aplicações Spring Boot. Fornece audit, s
 | `[x]` Idempotency Filter | 2026-06-23 | `banking-foundation-web` |
 | `[x]` Outbox Pattern | 2026-06-23 | `banking-foundation-web` |
 | `[x]` Publicar no GitHub Packages | 2026-06-23 | `.github/workflows/publish.yml` |
+| `[x]` Prometheus + Actuator no starter | 2026-06-23 | `banking-foundation-spring-boot-starter` |
+| `[x]` OutboxEventHandler SPI — interface para message broker | 2026-06-23 | `banking-foundation-web` |
 
 ---
 

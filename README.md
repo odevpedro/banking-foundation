@@ -22,8 +22,9 @@ O `banking-foundation` centraliza **cross-cutting concerns** que seriam replicad
 | Build | Maven (multi-module) |
 | Auth | JWT (jjwt 0.12.5) + RBAC |
 | Persistência | JPA / Hibernate (opcional) |
-| Observabilidade | Micrometer + MDC |
-| Testes | JUnit 5, Testcontainers (planejado) |
+| Observabilidade | Micrometer + Prometheus + MDC |
+| Mensageria | OutboxEventHandler SPI (RabbitMQ, Kafka, etc.) |
+| Testes | JUnit 5 |
 
 ---
 
@@ -173,8 +174,9 @@ banking-foundation/
 ```
 [x] v1.0.0-SNAPSHOT — Estrutura completa do framework
 [x] Idempotency Filter
-[x] Outbox Pattern
+[x] Outbox Pattern (com OutboxEventHandler SPI)
 [x] Publicar no GitHub Packages (GitHub Actions)
+[x] Prometheus + Actuator no starter
 ```
 
 ---

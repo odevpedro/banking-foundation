@@ -2,6 +2,7 @@ package br.com.odevpedro.foundation.autoconfigure.outbox;
 
 import br.com.odevpedro.foundation.autoconfigure.FoundationProperties;
 import br.com.odevpedro.foundation.web.outbox.OutboxEventRepository;
+import br.com.odevpedro.foundation.web.outbox.OutboxEventHandler;
 import br.com.odevpedro.foundation.web.outbox.OutboxProcessor;
 import br.com.odevpedro.foundation.web.outbox.OutboxPublisher;
 import br.com.odevpedro.foundation.web.outbox.OutboxPublisherImpl;
@@ -11,8 +12,9 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.PropertySource;
 import org.springframework.scheduling.annotation.EnableScheduling;
+
+import java.util.List;
 
 @AutoConfiguration
 @EnableConfigurationProperties(FoundationProperties.class)
@@ -36,8 +38,9 @@ public class OutboxAutoConfiguration {
     @Bean
     @ConditionalOnMissingBean
     @ConditionalOnBean(OutboxEventRepository.class)
-    public OutboxProcessor outboxProcessor(OutboxEventRepository repository) {
-        return new OutboxProcessor(repository);
+    public OutboxProcessor outboxProcessor(OutboxEventRepository repository,
+                                            List<OutboxEventHandler> handlers) {
+        return new OutboxProcessor(repository, handlers);
     }
 
     @Bean
