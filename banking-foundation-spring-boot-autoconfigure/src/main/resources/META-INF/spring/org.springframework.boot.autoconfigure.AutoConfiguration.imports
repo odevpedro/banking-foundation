@@ -1,0 +1,4 @@
+br.com.odevpedro.foundation.autoconfigure.web.WebAutoConfiguration
+br.com.odevpedro.foundation.autoconfigure.security.SecurityAutoConfiguration
+br.com.odevpedro.foundation.autoconfigure.audit.AuditAutoConfiguration
+br.com.odevpedro.foundation.autoconfigure.observability.ObservabilityAutoConfiguration
