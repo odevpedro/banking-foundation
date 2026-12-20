@@ -24,9 +24,12 @@ public class OutboxProcessor {
         this.handlers = handlers;
     }
 
-    @Scheduled(fixedDelayString = "#{@outboxProcessor.pollIntervalMs}")
+    @Scheduled(fixedDelayString = "${foundation.outbox.poll-interval-ms:5000}")
     @Transactional
     public void processPendingEvents() {
+        if (handlers.isEmpty()) {
+            return;
+        }
         var pending = repository.findByProcessedAtIsNullOrderByCreatedAtAsc();
         for (var event : pending) {
             try {
