@@ -32,4 +32,23 @@ class OutboxProcessorTest {
         assertNotNull(event.getProcessedAt());
         verify(repository).save(event);
     }
+
+    @Test
+    void retriesTheWholeEventWhenTheSecondHandlerFails() {
+        when(repository.findByProcessedAtIsNullOrderByCreatedAtAsc()).thenReturn(List.of(event));
+        OutboxEventHandler first = mock(OutboxEventHandler.class);
+        OutboxEventHandler second = mock(OutboxEventHandler.class);
+        doThrow(new IllegalStateException("delivery failed")).doNothing().when(second).handle(event);
+        var processor = new OutboxProcessor(repository, List.of(first, second));
+
+        processor.processPendingEvents();
+        assertNull(event.getProcessedAt());
+        verify(repository, never()).save(event);
+
+        processor.processPendingEvents();
+        verify(first, times(2)).handle(event);
+        verify(second, times(2)).handle(event);
+        verify(repository).save(event);
+        assertNotNull(event.getProcessedAt());
+    }
 }
