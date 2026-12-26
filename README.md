@@ -184,3 +184,7 @@ banking-foundation/
 ## Licença
 
 Distribuído sob a licença MIT. Veja [LICENSE](./LICENSE) para mais informações.
+
+## Entrega de eventos e reprocessamento
+
+[Entrega de eventos e reprocessamento](docs/adr-001-outbox.md)

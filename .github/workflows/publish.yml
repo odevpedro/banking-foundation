@@ -40,6 +40,6 @@ jobs:
           EOF
 
       - name: Publish with Maven
-        run: mvn --batch-mode deploy -DskipTests
+        run: mvn --batch-mode deploy --no-transfer-progress
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
